@@ -6,7 +6,7 @@ const experiences = [
     company: "Freelance & Independent",
     period: "2021 — Present",
     description: "Building software across web, AI, and automation for diverse clients. Delivering full-stack solutions, custom automation pipelines, and intelligent systems.",
-    highlights: ["3+ years of professional development", "Diverse portfolio of real-world deployments"]
+    highlights: ["3+ years of professional development", "Diverse portfolio of real world deployments"]
   },
   {
     role: "Lead Developer",

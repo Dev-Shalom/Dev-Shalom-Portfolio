@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { motion } from "framer-motion";
 import { Cursor } from "@/components/portfolio/Cursor";
 import { ScrollProgress } from "@/components/portfolio/ScrollProgress";
 import { Hero } from "@/components/portfolio/Hero";
@@ -52,7 +53,12 @@ export default function Home() {
         <div className="absolute bottom-[20%] left-[20%] w-[35vw] h-[35vw] max-w-[550px] max-h-[550px] bg-primary/5 rounded-full blur-[100px] mix-blend-screen animate-[drift-3_18s_ease-in-out_infinite]" />
       </div>
 
-      <div className="relative z-10">
+      <motion.div
+        className="relative z-10"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      >
         <Hero />
         <About />
         <Stats />
@@ -61,7 +67,7 @@ export default function Home() {
         <Projects />
         <Experience />
         <Contact />
-      </div>
+      </motion.div>
     </main>
   );
 }

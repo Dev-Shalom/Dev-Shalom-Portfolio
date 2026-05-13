@@ -51,13 +51,13 @@ export function About() {
           >
             <h3 className="text-3xl md:text-4xl font-bold font-heading">Hey, I'm Shalom.</h3>
             <p className="text-lg text-muted-foreground font-light leading-relaxed">
-              A 20-year-old software developer and AI engineer from Nigeria, currently studying Computer Science at Igbinedion University. I've been building things on the internet for 3 years — from university library systems to AI automation pipelines.
+              18 years old and turning 19 soon. A software developer and AI engineer from Nigeria, currently studying Computer Science at Igbinedion University. I have been building things on the internet for 3 years, from university library systems to AI automation pipelines.
             </p>
             <p className="text-lg text-muted-foreground font-light leading-relaxed">
-              When I'm not coding, I'm gaming, listening to music, or thinking about the next thing to build. I'm calm by nature, sharp by habit, and I genuinely love solving hard problems.
+              When I am not coding, I am gaming, listening to music, or thinking about the next thing to build. I am calm by nature, sharp by habit, and I genuinely love solving hard problems.
             </p>
             <p className="text-lg text-muted-foreground font-light leading-relaxed">
-              My goal is simple: build software that makes a real difference — and eventually, games too.
+              My goal is simple: build software that makes a real difference. And eventually, games too.
             </p>
             <div className="flex flex-wrap gap-3 pt-4 justify-center md:justify-start">
               {["Calm & Focused", "Problem Solver", "Ship First"].map((tag) => (

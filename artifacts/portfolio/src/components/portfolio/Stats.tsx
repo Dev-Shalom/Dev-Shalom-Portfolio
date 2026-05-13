@@ -55,7 +55,7 @@ export function Stats() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <StatCard index={0} number={3} label="Years in Tech" />
           <StatCard index={1} number={15} label="Projects Shipped" />
-          <StatCard index={2} number={2} label="Universities Served" />
+          <StatCard index={2} number={4} label="Universities Served" />
           <StatCard index={3} number="3rd" label="Place Hackathon" isString />
         </div>
       </div>
