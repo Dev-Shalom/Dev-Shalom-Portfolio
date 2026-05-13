@@ -1,24 +1,38 @@
 import { useRef, Suspense, useState, useEffect, Component } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 
 function GeometricMesh() {
   const meshRef = useRef<THREE.Mesh>(null);
+  const autoRot = useRef({ y: 0, x: 0 });
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (!meshRef.current) return;
-    meshRef.current.rotation.x += 0.002;
-    meshRef.current.rotation.y += 0.003;
-    const targetX = (state.pointer.x * Math.PI) / 6;
-    const targetY = (state.pointer.y * Math.PI) / 12;
-    meshRef.current.rotation.y = THREE.MathUtils.lerp(meshRef.current.rotation.y, targetX, 0.05);
-    meshRef.current.rotation.x = THREE.MathUtils.lerp(meshRef.current.rotation.x, -targetY, 0.05);
+
+    // Continuous auto-spin — accumulate base rotation over time
+    autoRot.current.y += delta * 0.5;
+    autoRot.current.x += delta * 0.18;
+
+    // Mouse adds an extra tilt on top of the auto-spin
+    const pointerY = state.pointer.x * (Math.PI / 7);
+    const pointerX = -state.pointer.y * (Math.PI / 14);
+
+    // Smooth lerp toward (auto rotation + pointer influence)
+    meshRef.current.rotation.y = THREE.MathUtils.lerp(
+      meshRef.current.rotation.y,
+      autoRot.current.y + pointerY,
+      0.06
+    );
+    meshRef.current.rotation.x = THREE.MathUtils.lerp(
+      meshRef.current.rotation.x,
+      autoRot.current.x + pointerX,
+      0.06
+    );
   });
 
   return (
     <mesh ref={meshRef}>
-      <icosahedronGeometry args={[2, 0]} />
+      <icosahedronGeometry args={[2, 1]} />
       <meshBasicMaterial color="#00e5ff" wireframe />
     </mesh>
   );
@@ -90,7 +104,6 @@ export function ThreeScene() {
               <pointLight position={[10, 10, 10]} color="#00e5ff" intensity={2} />
               <pointLight position={[-10, -10, -10]} color="#9333ea" intensity={1.5} />
               <GeometricMesh />
-              <OrbitControls enableZoom={false} enablePan={false} />
             </Canvas>
           </Suspense>
         </WebGLErrorBoundary>
