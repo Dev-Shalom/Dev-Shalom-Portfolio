@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, useMotionValue } from "framer-motion";
 import { useEffect } from "react";
+import { ThreeScene } from "./ThreeScene";
 
 export function Hero() {
   const { scrollY } = useScroll();
@@ -41,78 +42,84 @@ export function Hero() {
         />
       </div>
 
-      <div className="container relative z-10 mx-auto px-6 flex flex-col items-center text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-sm mb-8 animate-[pulse-ring_3s_ease-in-out_infinite]"
-        >
-          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <span className="text-sm font-medium tracking-wider text-primary/80 uppercase">Available for new opportunities</span>
-        </motion.div>
-
-        <motion.h1
-          style={{ opacity }}
-          className="font-heading text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter text-white mb-6 glow-text flex flex-col items-center"
-        >
-          <div className="flex overflow-hidden pb-4">
-            {uwagboe.map((char, i) => (
-              <motion.span
-                key={`u-${i}`}
-                initial={{ opacity: 0, y: 80 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {char}
-              </motion.span>
-            ))}
-          </div>
-          <div className="flex overflow-hidden text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary pb-4">
-            {shalom.map((char, i) => (
-              <motion.span
-                key={`s-${i}`}
-                initial={{ opacity: 0, y: 80 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: (uwagboe.length + i) * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {char}
-              </motion.span>
-            ))}
-          </div>
-        </motion.h1>
-
-        <motion.p
-          style={{ rotateX, transformPerspective: 1000, opacity }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="text-xl md:text-2xl text-muted-foreground max-w-2xl font-light mb-12 origin-top"
-        >
-          Software Developer & AI Engineer. I build things that work, automate the rest, and ship before most people finish planning.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row gap-4"
-        >
-          <a
-            href="#projects"
-            className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-medium tracking-wide hover:bg-primary/90 transition-colors shadow-[0_0_20px_hsl(var(--primary)/0.3)] hover:shadow-[0_0_30px_hsl(var(--primary)/0.5)]"
-            data-interactive
+      <div className="container relative z-10 mx-auto px-6 grid grid-cols-1 md:grid-cols-2 items-center gap-12">
+        <div className="flex flex-col items-center md:items-start text-center md:text-left order-2 md:order-1">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-sm mb-8 animate-[pulse-ring_3s_ease-in-out_infinite]"
           >
-            Explore My Work
-          </a>
-          <a
-            href="#contact"
-            className="px-8 py-4 bg-transparent text-white border border-white/20 rounded-lg font-medium tracking-wide hover:bg-white/5 transition-colors"
-            data-interactive
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <span className="text-sm font-medium tracking-wider text-primary/80 uppercase">Available for new opportunities</span>
+          </motion.div>
+
+          <motion.h1
+            style={{ opacity }}
+            className="font-heading text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tighter text-white mb-6 glow-text flex flex-col items-center md:items-start"
           >
-            Get In Touch
-          </a>
-        </motion.div>
+            <div className="flex overflow-hidden pb-4">
+              {uwagboe.map((char, i) => (
+                <motion.span
+                  key={`u-${i}`}
+                  initial={{ opacity: 0, y: 80 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </div>
+            <div className="flex overflow-hidden text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary pb-4">
+              {shalom.map((char, i) => (
+                <motion.span
+                  key={`s-${i}`}
+                  initial={{ opacity: 0, y: 80 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: (uwagboe.length + i) * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </div>
+          </motion.h1>
+
+          <motion.p
+            style={{ rotateX, transformPerspective: 1000, opacity }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="text-xl md:text-2xl text-muted-foreground max-w-2xl font-light mb-12 origin-top"
+          >
+            Software Developer & AI Engineer. I build things that work, automate the rest, and ship before most people finish planning.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
+          >
+            <a
+              href="#projects"
+              className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-medium tracking-wide hover:bg-primary/90 transition-colors shadow-[0_0_20px_hsl(var(--primary)/0.3)] hover:shadow-[0_0_30px_hsl(var(--primary)/0.5)] text-center"
+              data-interactive
+            >
+              Explore My Work
+            </a>
+            <a
+              href="#contact"
+              className="px-8 py-4 bg-transparent text-white border border-white/20 rounded-lg font-medium tracking-wide hover:bg-white/5 transition-colors text-center"
+              data-interactive
+            >
+              Get In Touch
+            </a>
+          </motion.div>
+        </div>
+
+        <div className="flex justify-center items-center order-1 md:order-2 relative h-[250px] md:h-[400px]">
+          <ThreeScene />
+        </div>
       </div>
 
       {/* Scroll indicator */}

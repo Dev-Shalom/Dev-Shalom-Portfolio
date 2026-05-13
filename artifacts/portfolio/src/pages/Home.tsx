@@ -2,6 +2,9 @@ import { useEffect } from "react";
 import { Cursor } from "@/components/portfolio/Cursor";
 import { ScrollProgress } from "@/components/portfolio/ScrollProgress";
 import { Hero } from "@/components/portfolio/Hero";
+import { About } from "@/components/portfolio/About";
+import { Stats } from "@/components/portfolio/Stats";
+import { Services } from "@/components/portfolio/Services";
 import { TechStack } from "@/components/portfolio/TechStack";
 import { Projects } from "@/components/portfolio/Projects";
 import { Experience } from "@/components/portfolio/Experience";
@@ -51,6 +54,9 @@ export default function Home() {
 
       <div className="relative z-10">
         <Hero />
+        <About />
+        <Stats />
+        <Services />
         <TechStack />
         <Projects />
         <Experience />
