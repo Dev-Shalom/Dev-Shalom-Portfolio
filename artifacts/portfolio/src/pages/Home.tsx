@@ -14,7 +14,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="bg-background text-foreground min-h-screen relative selection:bg-primary/30 selection:text-primary">
+    <main className="bg-background text-foreground min-h-screen relative selection:bg-primary/30 selection:text-primary overflow-x-hidden">
       <Cursor />
       <ScrollProgress />
       
@@ -26,11 +26,36 @@ export default function Home() {
         }}
       />
 
-      <Hero />
-      <TechStack />
-      <Projects />
-      <Experience />
-      <Contact />
+      {/* Global Ambient Elements */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        {/* Animated grid lines */}
+        <div 
+          className="absolute inset-0 animate-[pulse-opacity_8s_ease-in-out_infinite]"
+          style={{ 
+            backgroundImage: `linear-gradient(to right, hsl(var(--primary)/0.1) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary)/0.1) 1px, transparent 1px)`,
+            backgroundSize: '40px 40px' 
+          }} 
+        />
+        {/* Dim circular grid */}
+        <div 
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200vw] h-[200vw] max-w-[2000px] max-h-[2000px] opacity-[0.02] animate-[slow-rotate_60s_linear_infinite]"
+          style={{
+            backgroundImage: `radial-gradient(circle, transparent 20%, white 20%, white 21%, transparent 21%, transparent 40%, white 40%, white 41%, transparent 41%, transparent 60%, white 60%, white 61%, transparent 61%, transparent 80%, white 80%, white 81%, transparent 81%)`,
+          }}
+        />
+        {/* Floating Orbs */}
+        <div className="absolute top-[10%] left-[10%] w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] bg-primary/10 rounded-full blur-[120px] mix-blend-screen animate-[drift-1_20s_ease-in-out_infinite]" />
+        <div className="absolute top-[40%] right-[5%] w-[30vw] h-[30vw] max-w-[500px] max-h-[500px] bg-secondary/10 rounded-full blur-[120px] mix-blend-screen animate-[drift-2_25s_ease-in-out_infinite]" />
+        <div className="absolute bottom-[20%] left-[20%] w-[35vw] h-[35vw] max-w-[550px] max-h-[550px] bg-primary/5 rounded-full blur-[100px] mix-blend-screen animate-[drift-3_18s_ease-in-out_infinite]" />
+      </div>
+
+      <div className="relative z-10">
+        <Hero />
+        <TechStack />
+        <Projects />
+        <Experience />
+        <Contact />
+      </div>
     </main>
   );
 }

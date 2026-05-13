@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import { SiPython, SiReact, SiJavascript, SiHtml5, SiCss, SiPhp, SiFirebase, SiSupabase, SiNodedotjs, SiGit, SiVite } from "react-icons/si";
+import { useRef } from "react";
 
 const skills = [
   { name: "React", icon: SiReact, category: "Frontend" },
@@ -15,15 +16,78 @@ const skills = [
   { name: "Vite", icon: SiVite, category: "Tools" },
 ];
 
+function TiltCard({ children, delay }: { children: React.ReactNode; delay: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const rotateX = useTransform(y, [-100, 100], [15, -15]);
+  const rotateY = useTransform(x, [-100, 100], [-15, 15]);
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    x.set(e.clientX - centerX);
+    y.set(e.clientY - centerY);
+  }
+
+  function handleMouseLeave() {
+    x.set(0);
+    y.set(0);
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ perspective: 1000 }}
+      initial={{ opacity: 0, scale: 0.9, y: 20 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ 
+        duration: 0.9, 
+        delay, 
+        ease: [0.16, 1, 0.3, 1],
+        type: "spring", stiffness: 60, damping: 20
+      }}
+      className="h-full"
+    >
+      <motion.div
+        style={{ rotateX, rotateY }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="glass-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 group h-full cursor-pointer transition-shadow duration-300 hover:shadow-[0_0_30px_hsl(var(--primary)/0.2)]"
+        data-interactive
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export function TechStack() {
+  const centerIndex = Math.floor(skills.length / 2);
+
   return (
     <section id="tech-stack" className="py-32 relative overflow-hidden">
+      {/* Background Marquee */}
+      <div className="absolute top-1/3 left-0 right-0 overflow-hidden whitespace-nowrap opacity-[0.04] pointer-events-none select-none -z-10 flex text-9xl font-bold font-heading">
+        <div className="animate-[marquee_60s_linear_infinite] inline-block shrink-0">
+          REACT NODE.JS PYTHON SUPABASE FIREBASE JAVASCRIPT PHP HTML CSS GIT VITE 
+        </div>
+        <div className="animate-[marquee_60s_linear_infinite] inline-block shrink-0">
+          REACT NODE.JS PYTHON SUPABASE FIREBASE JAVASCRIPT PHP HTML CSS GIT VITE 
+        </div>
+      </div>
+
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center text-center mb-20">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
             className="font-heading text-4xl md:text-5xl font-bold mb-6"
           >
             Neural <span className="text-primary glow-text">Pathways</span>
@@ -31,8 +95,8 @@ export function TechStack() {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ delay: 0.1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 1.1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="text-lg text-muted-foreground max-w-2xl font-light"
           >
             The core architecture of my builds. A constantly evolving stack tailored for speed, scale, and intelligence.
@@ -42,24 +106,20 @@ export function TechStack() {
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 max-w-5xl mx-auto">
           {skills.map((skill, index) => {
             const Icon = skill.icon;
+            // Calculate distance from center to stagger from center outward
+            const distance = Math.abs(index - centerIndex);
+            const delay = distance * 0.07;
+            
             return (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="glass-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 hover:-translate-y-2 transition-transform duration-300 group"
-                data-interactive
-              >
-                <div className="text-4xl text-muted-foreground group-hover:text-primary group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))] transition-all duration-300">
+              <TiltCard key={skill.name} delay={delay}>
+                <div className="text-4xl text-muted-foreground group-hover:text-primary group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))] transition-all duration-500">
                   <Icon />
                 </div>
                 <div className="text-center">
                   <p className="font-medium text-sm text-foreground">{skill.name}</p>
                   <p className="text-[10px] text-muted-foreground uppercase tracking-wider mt-1">{skill.category}</p>
                 </div>
-              </motion.div>
+              </TiltCard>
             );
           })}
         </div>
@@ -68,7 +128,8 @@ export function TechStack() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
           className="mt-20 max-w-3xl mx-auto glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden"
         >
           <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-50" />
