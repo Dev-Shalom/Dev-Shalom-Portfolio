@@ -1,0 +1,50 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "IJVrTRKJWgcPJqjq_O1K-"
+uri = "file://artifacts/portfolio/public/projects/edo-secure.png"
+type = "image"
+title = "Edo Secure AI thumbnail"
+
+[[generated]]
+id = "zXXPVjG9kkUZ0UBwfyyXU"
+uri = "file://artifacts/portfolio/public/projects/smart-transport.png"
+type = "image"
+title = "Smart Transport thumbnail"
+
+[[generated]]
+id = "rbKrCzyLMT28MEz5mo8XF"
+uri = "file://artifacts/portfolio/public/projects/iuo-library.png"
+type = "image"
+title = "IUO E-Library thumbnail"
+
+[[generated]]
+id = "xN8Tt3YyXEUMIH2xnR6mh"
+uri = "file://artifacts/portfolio/public/projects/yt-pipeline.png"
+type = "image"
+title = "YouTube Shorts Pipeline thumbnail"
+
+[[generated]]
+id = "m9AsvwQ9uckES4cX3RjGk"
+uri = "file://artifacts/portfolio/public/projects/swift-logistics.png"
+type = "image"
+title = "Swift Logistics thumbnail"
+
+[[generated]]
+id = "R7E3Bj3mUrlGliKn_y16k"
+uri = "file://artifacts/portfolio/public/projects/spai.png"
+type = "image"
+title = "SPAI Site thumbnail"
+
+[[generated]]
+id = "BSBrWXq8xSiS8QkYFFdiP"
+uri = "file://artifacts/portfolio/public/projects/video-engine.png"
+type = "image"
+title = "Video Engine thumbnail"
+
+[[generated]]
+id = "W2PM4yXy3NVVvNHj1MUUA"
+uri = "file://artifacts/portfolio/public/projects/primeco.png"
+type = "image"
+title = "PrimeCo Industry thumbnail"
