@@ -17,20 +17,6 @@ const otherProjects = [
     info: "Powered by Vite for near instant reloads during development."
   },
   {
-    title: "Codeflex Daily Challenges",
-    tag: "Algorithms",
-    image: "/projects/codeflex.png",
-    description: "A running archive of daily coding challenge solutions, sharpening algorithmic thinking one problem at a time.",
-    info: "A personal discipline project, solved consistently to stay sharp."
-  },
-  {
-    title: "Hustle Ratings",
-    tag: "Product Concept",
-    image: "/projects/hustle-ratings.png",
-    description: "A concept platform for rating and reviewing side hustles and gig work performance.",
-    info: "Explores how trust and reputation systems could work for informal gig economies."
-  },
-  {
     title: "University Library Network",
     tag: "EdTech",
     image: "/projects/library-network.png",
@@ -38,11 +24,25 @@ const otherProjects = [
     info: "Grew from a single build into a reusable system now serving 4+ institutions."
   },
   {
-    title: "Special Day",
-    tag: "Personal Project",
-    image: "/projects/special-day.png",
-    description: "A small, elegant themed landing page built as a personal creative gift project.",
-    info: "A reminder that not everything has to be built for a client to matter."
+    title: "Beam",
+    tag: "Real-Time Systems",
+    image: "/projects/beam.png",
+    description: "A real-time messaging and notification system built to explore live data streaming and instant delivery.",
+    info: "Focused on keeping connections fast and reliable under constant data flow."
+  },
+  {
+    title: "Logistics Co",
+    tag: "Logistics",
+    image: "/projects/logistics-co.png",
+    description: "A logistics coordination platform for tracking shipments, routes, and fleet activity in one place.",
+    info: "Built to bring visibility into operations that are usually managed manually."
+  },
+  {
+    title: "User Data Collection",
+    tag: "Data / Analytics",
+    image: "/projects/data-collection.png",
+    description: "A structured data collection and analytics tool for gathering and visualizing user input at scale.",
+    info: "Built to turn raw form submissions into clear, readable insight."
   }
 ];
 

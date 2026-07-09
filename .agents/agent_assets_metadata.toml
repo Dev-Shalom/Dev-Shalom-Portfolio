@@ -84,3 +84,21 @@ id = "dHE0TIHQIn-NGDtQgOJcD"
 uri = "file://artifacts/portfolio/public/projects/special-day.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "DZciZ1p1kvbURZQjRMcJ6"
+uri = "file://artifacts/portfolio/public/projects/beam.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "eN0K4tUF8aYLlFHEaPyWB"
+uri = "file://artifacts/portfolio/public/projects/logistics-co.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "OoyEhw41eOyR-4kAs1h5k"
+uri = "file://artifacts/portfolio/public/projects/data-collection.png"
+type = "image"
+title = "generated_image"
