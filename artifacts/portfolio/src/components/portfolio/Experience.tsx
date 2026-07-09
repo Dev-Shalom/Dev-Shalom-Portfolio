@@ -2,6 +2,13 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
+    role: "Intern, Technical Support Department",
+    company: "NNPC, Benin City, Edo State",
+    period: "Present",
+    description: "Currently interning with the Technical Support Department, gaining hands on exposure to enterprise IT operations, systems support, and real world technical problem solving.",
+    highlights: ["Enterprise level technical exposure", "Hands on IT support experience"]
+  },
+  {
     role: "Software Developer & AI Engineer",
     company: "Freelance & Independent",
     period: "2021 — Present",

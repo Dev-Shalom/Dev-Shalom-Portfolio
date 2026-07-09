@@ -48,3 +48,39 @@ id = "W2PM4yXy3NVVvNHj1MUUA"
 uri = "file://artifacts/portfolio/public/projects/primeco.png"
 type = "image"
 title = "Enterprise web application"
+
+[[generated]]
+id = "gGXNj36SBvBayBK6bKsCS"
+uri = "file://artifacts/portfolio/public/projects/piano.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "vVWWD9qg4Tk9kq0f8yi3e"
+uri = "file://artifacts/portfolio/public/projects/weather-app.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "QQ0WT53w9RQ7zVwzpYx9T"
+uri = "file://artifacts/portfolio/public/projects/codeflex.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "9P3rRyWtWhrWhxBVuwGO-"
+uri = "file://artifacts/portfolio/public/projects/hustle-ratings.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2KUJmTrnBPP6aatQL_ipJ"
+uri = "file://artifacts/portfolio/public/projects/library-network.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "dHE0TIHQIn-NGDtQgOJcD"
+uri = "file://artifacts/portfolio/public/projects/special-day.png"
+type = "image"
+title = "generated_image"

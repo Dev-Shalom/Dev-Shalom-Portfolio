@@ -8,6 +8,7 @@ import { Stats } from "@/components/portfolio/Stats";
 import { Services } from "@/components/portfolio/Services";
 import { TechStack } from "@/components/portfolio/TechStack";
 import { Projects } from "@/components/portfolio/Projects";
+import { MoreProjects } from "@/components/portfolio/MoreProjects";
 import { Experience } from "@/components/portfolio/Experience";
 import { Contact } from "@/components/portfolio/Contact";
 
@@ -65,6 +66,7 @@ export default function Home() {
         <Services />
         <TechStack />
         <Projects />
+        <MoreProjects />
         <Experience />
         <Contact />
       </motion.div>

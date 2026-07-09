@@ -51,7 +51,7 @@ export function About() {
           >
             <h3 className="text-3xl md:text-4xl font-bold font-heading">Hey, I'm Shalom.</h3>
             <p className="text-lg text-muted-foreground font-light leading-relaxed">
-              18 years old and turning 19 soon. A software developer and AI engineer from Nigeria, currently studying Computer Science at Igbinedion University. I have been building things on the internet for 3 years, from university library systems to AI automation pipelines.
+              19 years old. A software developer and AI engineer from Nigeria, currently studying Computer Science at Igbinedion University. I have been building things on the internet for 3 years, from university library systems to AI automation pipelines.
             </p>
             <p className="text-lg text-muted-foreground font-light leading-relaxed">
               When I am not coding, I am gaming, listening to music, or thinking about the next thing to build. I am calm by nature, sharp by habit, and I genuinely love solving hard problems.
