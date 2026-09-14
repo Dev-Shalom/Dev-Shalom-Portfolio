@@ -1,36 +1,53 @@
-# [Project name]
+# Shalom Uwagboe — Portfolio
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A single-page portfolio site presenting Shalom Uwagboe's selected work, background, and contact details.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+The portfolio is the app in this workspace. It imports nothing from the other packages (the
+`@workspace/api-client-react` dependency in its `package.json` is unused), so the API server and
+`lib/*` packages are template scaffolding.
+
+- `pnpm --filter @workspace/portfolio run dev` — run the portfolio (dev server)
+- `pnpm --filter @workspace/portfolio run build` — production build into `artifacts/portfolio/dist/public`
+- `pnpm --filter @workspace/portfolio run serve` — serve the production build
+- `pnpm --filter @workspace/portfolio run typecheck` — typecheck the portfolio only
+- `pnpm run build` — typecheck + build every package
+- Required env for every portfolio command: `PORT` and `BASE_PATH`. `vite.config.ts` throws
+  without them. On Replit these come from `[services.env]` in
+  `artifacts/portfolio/.replit-artifact/artifact.toml` (`PORT=21113`, `BASE_PATH=/`); set them
+  yourself when running locally:
+  - PowerShell: `$env:PORT="21113"; $env:BASE_PATH="/"`
+  - bash: `PORT=21113 BASE_PATH=/ pnpm --filter @workspace/portfolio run dev`
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Portfolio: React 19 + Vite 7, Tailwind CSS v4, wouter, framer-motion, lucide-react
+- shadcn/ui primitives live in `artifacts/portfolio/src/components/ui` (mostly unused by the page)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/portfolio/src/pages/Home.tsx` — the entire page: content data and layout
+- `artifacts/portfolio/src/components/portfolio/motion.tsx` — shared framer-motion primitives
+  (`Reveal`, `RevealItem`, `MaskedLine`, `ScrollProgress`) and the easing/viewport constants
+- `artifacts/portfolio/src/index.css` — design tokens plus all portfolio styles (`.portfolio-*`)
+- `artifacts/portfolio/public/projects/` — project screenshots, 1408x768 each
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The page is plain semantic HTML styled with hand-written CSS in `index.css`, not the shadcn/ui
+  component set. Tailwind utilities appear only on the page shell.
+- All motion is variant-driven: a parent carries `hidden`/`visible` variants and children inherit
+  the label. Avoid giving a child its own `initial`/`whileInView` — it breaks that inheritance and
+  the element can stay invisible.
+- `useReducedMotion` swaps every entry animation for an opacity-only variant, and
+  `ScrollProgress` renders nothing.
+- Content is hardcoded in `Home.tsx` rather than fetched; there is no backend.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+One page: intro, three selected projects, a short about section, capabilities, and contact.
 
 ## User preferences
 
@@ -38,7 +55,13 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `pnpm-workspace.yaml` `overrides` strips native binaries for platforms other than linux-x64
+  (Replit) and win32-x64 (local dev). Building on macOS or ARM needs that platform's
+  `@rollup/*`, `lightningcss-*`, `@tailwindcss/oxide-*` and `@esbuild/*` exclusions removed.
+- `allowBuilds.esbuild` must stay `true`, or every pnpm command fails with
+  `ERR_PNPM_IGNORED_BUILDS`.
+- `public/opengraph.jpg` is a screenshot of the previous design and is not referenced by
+  `index.html`. Regenerate it before adding social preview tags.
 
 ## Pointers
 

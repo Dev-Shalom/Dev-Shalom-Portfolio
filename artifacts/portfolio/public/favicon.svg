@@ -1,3 +1,5 @@
 <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+  <rect width="180" height="180" rx="36" fill="#111210"/>
+  <text x="90" y="118" font-family="'Space Grotesk', 'Outfit', system-ui, sans-serif" font-size="76" font-weight="700" letter-spacing="1" fill="#f1ede5" text-anchor="middle">SU</text>
+  <circle cx="148" cy="118" r="9" fill="#d8a85d"/>
 </svg>
