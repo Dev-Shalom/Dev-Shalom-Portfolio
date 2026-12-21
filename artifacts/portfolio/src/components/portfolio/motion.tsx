@@ -1,28 +1,59 @@
-import { type ElementType, type ReactNode } from "react";
+import { type ElementType, type ReactNode, useEffect, useRef } from "react";
 import {
+  animate,
   motion,
+  useInView,
+  useMotionValue,
   useReducedMotion,
+  useTransform,
   type Variants,
 } from "framer-motion";
 
-/** Editorial easing: fast out, long settle. Used for every entry transition. */
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+/**
+ * One curve for the whole page: expo-out. Fast start, long soft settle.
+ * This is the curve behind the Apple product-page feel: content arrives
+ * quickly, then eases into place instead of stopping dead.
+ */
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 /**
- * Reveal once, when a fifth of the element is on screen. A threshold rather
- * than a negative bottom margin, so elements pinned to the end of the page
- * (the footer) can still satisfy it.
+ * Reveal once, starting a little before the element reaches the lower
+ * eighth of the screen, so the motion is already under way as it comes
+ * into comfortable view instead of popping after it is fully visible.
  */
-const VIEWPORT = { once: true, amount: 0.2 } as const;
+const VIEWPORT = { once: true, amount: 0.15, margin: "0px 0px -8% 0px" } as const;
 
+/** Standard scroll reveal: 28px of travel over 0.75s. Felt, not flashy. */
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } },
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
 };
 
+/** Smaller travel for nav and footer pieces that sit close to the edge. */
+export const fadeUpSmall: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
+};
+
+/**
+ * Section headings: rise further and sharpen from a slight blur, the way
+ * Apple headlines resolve as you scroll to them. Blur stays at 8px so it
+ * never costs frames on a phone.
+ */
+export const headingReveal: Variants = {
+  hidden: { opacity: 0, y: 36, filter: "blur(8px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.9, ease: EASE },
+  },
+};
+
+/** Reduced motion: movement and blur removed, opacity kept. */
 export const fadeUpStatic: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.25 } },
+  visible: { opacity: 1, transition: { duration: 0.3 } },
 };
 
 export function stagger(gap = 0.08, delay = 0): Variants {
@@ -35,7 +66,12 @@ export function stagger(gap = 0.08, delay = 0): Variants {
 /** True when the visitor asked for reduced motion; swap in the opacity-only variants. */
 export function useEntryVariants() {
   const reduced = useReducedMotion();
-  return { item: reduced ? fadeUpStatic : fadeUp, reduced: Boolean(reduced) };
+  return {
+    item: reduced ? fadeUpStatic : fadeUp,
+    smallItem: reduced ? fadeUpStatic : fadeUpSmall,
+    heading: reduced ? fadeUpStatic : headingReveal,
+    reduced: Boolean(reduced),
+  };
 }
 
 type RevealProps = {
@@ -70,13 +106,15 @@ type RevealItemProps = {
   children: ReactNode;
   className?: string;
   as?: "div" | "p" | "h2" | "h3" | "span" | "li" | "a";
+  /** Use the heading reveal (rise plus blur sharpen) instead of the standard one. */
+  heading?: boolean;
 } & Record<string, unknown>;
 
-export function RevealItem({ children, className, as = "div", ...rest }: RevealItemProps) {
-  const { item } = useEntryVariants();
+export function RevealItem({ children, className, as = "div", heading, ...rest }: RevealItemProps) {
+  const { item, heading: headingVariant } = useEntryVariants();
   const Tag = motion[as] as ElementType;
   return (
-    <Tag className={className} variants={item} {...rest}>
+    <Tag className={className} variants={heading ? headingVariant : item} {...rest}>
       {children}
     </Tag>
   );
@@ -84,7 +122,7 @@ export function RevealItem({ children, className, as = "div", ...rest }: RevealI
 
 /**
  * Masked line reveal for display headings: the line slides up from behind its
- * own bounding box. Collapses to a plain fade under reduced motion.
+ * own bounding box over 0.9s. Collapses to a plain fade under reduced motion.
  */
 export function MaskedLine({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   const reduced = useReducedMotion();
@@ -95,11 +133,11 @@ export function MaskedLine({ children, delay = 0 }: { children: ReactNode; delay
   const variants: Variants = reduced
     ? {
         hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { duration: 0.25, delay } },
+        visible: { opacity: 1, transition: { duration: 0.3, delay } },
       }
     : {
-        hidden: { y: "108%" },
-        visible: { y: 0, transition: { duration: 0.6, ease: EASE, delay } },
+        hidden: { y: "110%" },
+        visible: { y: 0, transition: { duration: 0.9, ease: EASE, delay } },
       };
 
   return (
@@ -114,6 +152,37 @@ export function MaskedLine({ children, delay = 0 }: { children: ReactNode; delay
         {children}
       </motion.span>
     </span>
+  );
+}
+
+/**
+ * Counts up to a proof number once, when it scrolls into view. The final
+ * value is what renders under reduced motion, and the count runs on a
+ * motion value so React never re-renders per frame.
+ */
+export function CountUp({
+  value,
+  format = (n: number) => Math.round(n).toLocaleString("en-US"),
+}: {
+  value: number;
+  format?: (n: number) => string;
+}) {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const count = useMotionValue(reduced ? value : 0);
+  const text = useTransform(count, (n) => format(n));
+
+  useEffect(() => {
+    if (!inView || reduced) return;
+    const controls = animate(count, value, { duration: 1.4, ease: EASE });
+    return controls.stop;
+  }, [inView, reduced, count, value]);
+
+  return (
+    <motion.span ref={ref} className="count-up">
+      {text}
+    </motion.span>
   );
 }
 

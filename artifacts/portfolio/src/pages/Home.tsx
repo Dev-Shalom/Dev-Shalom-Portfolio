@@ -1,6 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useScroll, useSpring, useTransform } from "framer-motion";
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import {
+  CountUp,
   EASE,
   MaskedLine,
   Reveal,
@@ -65,14 +67,23 @@ const projects: Project[] = [
     linkLabel: "View on GitHub",
   },
   {
-    title: "Clippy and Campusly",
-    type: "In progress",
+    title: "Clippy",
+    type: "Own product, in progress",
     description:
-      "Clippy is AI software for YouTube automation. You link your YouTube account when you sign up. It learns what you want to post, suggests topics, then helps with the script, captions, voiceover and animation. When a video is ready, a preview goes to your email for approval before anything is posted to your channel. Campusly is a marketplace for Nigerian university campuses, with vendors and event tickets. Both are still being built.",
-    stack: ["AI automation", "YouTube", "Campus marketplace"],
+      "AI software for YouTube automation. You link your YouTube account when you sign up. It learns what you want to post, suggests topics, then helps with the script, captions, voiceover and animation. When a video is ready, a preview goes to your email for approval before anything is posted to your channel.",
+    stack: ["AI automation", "YouTube"],
     image: "/projects/yt-pipeline.png",
     href: "https://github.com/Dev-Shalom",
     linkLabel: "View on GitHub",
+  },
+  {
+    title: "Campusly",
+    type: "Own product, in progress",
+    description:
+      "A marketplace for Nigerian university campuses, with vendors, events and ticket buying. I am building it for my own school first, designed so other schools can be added.",
+    stack: ["Campus marketplace", "Vendors", "Events"],
+    href: "https://campusly-sable.vercel.app/",
+    linkLabel: "Visit Campusly",
   },
 ];
 
@@ -123,6 +134,81 @@ const packages = [
   },
 ];
 
+/**
+ * One project row. The image frame opens with a clip reveal while the
+ * picture settles from 1.12, then drifts slowly against the scroll inside
+ * its frame. Copy staggers in beside it. All transform and opacity.
+ */
+function ProjectRow({ project }: { project: Project }) {
+  const { item, reduced } = useEntryVariants();
+  const rowRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: rowRef,
+    offset: ["start end", "end start"],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-22, 22]);
+
+  return (
+    <motion.article
+      ref={rowRef}
+      className={project.image ? "project-row" : "project-row project-row-text"}
+      variants={stagger(0.09)}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.15, margin: "0px 0px -8% 0px" }}
+    >
+      {project.image ? (
+        <motion.div
+          className="project-image-wrap"
+          variants={{
+            hidden: reduced
+              ? { opacity: 0 }
+              : { opacity: 0, clipPath: "inset(10% 5% 10% 5% round 18px)" },
+            visible: {
+              opacity: 1,
+              clipPath: "inset(0% 0% 0% 0% round 0px)",
+              transition: { duration: 1, ease: EASE },
+            },
+          }}
+        >
+          <motion.img
+            src={project.image}
+            alt={`${project.title} preview`}
+            className="project-image"
+            loading="lazy"
+            style={{ y: imageY }}
+            initial={reduced ? undefined : { scale: 1.14 }}
+            whileInView={reduced ? undefined : { scale: 1.06 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 1.1, ease: EASE }}
+          />
+        </motion.div>
+      ) : null}
+      <div className="project-copy">
+        <motion.p className="project-meta" variants={item}>
+          {project.type}
+        </motion.p>
+        <motion.h3 variants={item}>{project.title}</motion.h3>
+        <motion.p variants={item}>{project.description}</motion.p>
+        <motion.p className="tag-line" variants={item}>
+          {project.stack.join(", ")}
+        </motion.p>
+        {project.href ? (
+          <motion.a
+            className="text-link"
+            href={project.href}
+            target="_blank"
+            rel="noreferrer"
+            variants={item}
+          >
+            {project.linkLabel}
+          </motion.a>
+        ) : null}
+      </div>
+    </motion.article>
+  );
+}
+
 const navLinks: Array<[string, string]> = [
   ["Services", "#services"],
   ["Work", "#work"],
@@ -132,7 +218,20 @@ const navLinks: Array<[string, string]> = [
 ];
 
 export default function Home() {
-  const { item, reduced } = useEntryVariants();
+  const { item, smallItem, reduced } = useEntryVariants();
+
+  // Hero settles back as you scroll away from it: slight scale down,
+  // a slower drift than the page, and a fade. Spring-smoothed so it
+  // feels physical instead of locked to the scrollbar.
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroSmooth = useSpring(heroProgress, { stiffness: 70, damping: 24, mass: 0.6 });
+  const heroY = useTransform(heroSmooth, [0, 1], [0, 90]);
+  const heroScale = useTransform(heroSmooth, [0, 1], [1, 0.96]);
+  const heroOpacity = useTransform(heroSmooth, [0, 0.85], [1, 0.15]);
 
   useEffect(() => {
     document.documentElement.classList.add("dark");
@@ -146,12 +245,12 @@ export default function Home() {
         initial="hidden"
         animate="visible"
       >
-        <motion.a className="portfolio-mark" href="#top" aria-label="Back to top" variants={item}>
+        <motion.a className="portfolio-mark" href="#top" aria-label="Back to top" variants={smallItem}>
           SU<span>.</span>
         </motion.a>
         <motion.nav aria-label="Main navigation" variants={stagger(0.04)}>
           {navLinks.map(([label, href]) => (
-            <motion.a key={href} href={href} variants={item}>
+            <motion.a key={href} href={href} variants={smallItem}>
               {label}
             </motion.a>
           ))}
@@ -161,20 +260,29 @@ export default function Home() {
           href="https://github.com/Dev-Shalom"
           target="_blank"
           rel="noreferrer"
-          variants={item}
+          variants={smallItem}
         >
-         GitHub
+          GitHub
         </motion.a>
       </motion.header>
 
       <div id="top" className="portfolio-page">
         <motion.section
+          ref={heroRef}
           className="portfolio-hero"
           aria-labelledby="hero-title"
-          variants={stagger(0.07, 0.05)}
+          variants={stagger(0.09, 0.05)}
           initial="hidden"
           animate="visible"
         >
+          <motion.div
+            className="hero-inner"
+            style={
+              reduced
+                ? undefined
+                : { y: heroY, scale: heroScale, opacity: heroOpacity }
+            }
+          >
           <motion.p className="hero-name" variants={item}>
             Shalom Uwagboe, Nigeria
           </motion.p>
@@ -203,20 +311,31 @@ export default function Home() {
               </a>
             </motion.div>
           </motion.div>
-          <motion.ul className="hero-facts" variants={item}>
-            <li>14-module school system, paid client project</li>
-            <li>Benin Life, over 10,000 signups</li>
-            <li>IT Intern, NNPC E&amp;P Limited</li>
+          <motion.ul
+            className="hero-facts"
+            variants={stagger(0.12)}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.li variants={item}>
+              <CountUp value={14} />
+              -module school system, paid client project
+            </motion.li>
+            <motion.li variants={item}>
+              Benin Life, over <CountUp value={10000} /> signups
+            </motion.li>
+            <motion.li variants={item}>IT Intern, NNPC E&amp;P Limited, July to September 2026</motion.li>
           </motion.ul>
+          </motion.div>
         </motion.section>
 
         <section id="services" className="capabilities-section portfolio-section" aria-labelledby="services-title">
           <Reveal className="section-heading">
-            <h2 id="services-title">
+            <RevealItem as="h2" id="services-title" heading>
               What I can build for you.
-            </h2>
+            </RevealItem>
           </Reveal>
-          <Reveal className="service-list" as="ul" gap={0.05}>
+          <Reveal className="service-list" as="ul" gap={0.1}>
             {services.map((service) => (
               <RevealItem as="li" key={service.title}>
                 <div>
@@ -230,69 +349,26 @@ export default function Home() {
 
         <section id="work" className="portfolio-section" aria-labelledby="work-title">
           <Reveal className="section-heading">
-            <h2 id="work-title">
+            <RevealItem as="h2" id="work-title" heading>
               Work people use.
-            </h2>
+            </RevealItem>
           </Reveal>
 
           <div className="project-list">
             {projects.map((project) => (
-              <motion.article
-                className={project.image ? "project-row" : "project-row project-row-text"}
-                key={project.title}
-                variants={stagger(0.05)}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-              >
-                {project.image ? (
-                  <motion.div className="project-image-wrap" variants={item}>
-                    <motion.img
-                      src={project.image}
-                      alt={`${project.title} preview`}
-                      className="project-image"
-                      loading="lazy"
-                      initial={reduced ? undefined : { scale: 1.03 }}
-                      whileInView={reduced ? undefined : { scale: 1 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.6, ease: EASE }}
-                    />
-                  </motion.div>
-                ) : null}
-                <div className="project-copy">
-                  <motion.p className="project-meta" variants={item}>
-                    {project.type}
-                  </motion.p>
-                  <motion.h3 variants={item}>{project.title}</motion.h3>
-                  <motion.p variants={item}>{project.description}</motion.p>
-                  <motion.p className="tag-line" variants={item}>
-                    {project.stack.join(", ")}
-                  </motion.p>
-                  {project.href ? (
-                    <motion.a
-                      className="text-link"
-                      href={project.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      variants={item}
-                    >
-                      {project.linkLabel}
-                    </motion.a>
-                  ) : null}
-                </div>
-              </motion.article>
+              <ProjectRow key={project.title} project={project} />
             ))}
           </div>
         </section>
 
         <section id="packages" className="capabilities-section portfolio-section" aria-labelledby="packages-title">
           <Reveal className="section-heading">
-            <h2 id="packages-title">
+            <RevealItem as="h2" id="packages-title" heading>
               Starting prices, plain and clear.
-            </h2>
+            </RevealItem>
           </Reveal>
           <div>
-            <Reveal className="package-list" as="ul" gap={0.05}>
+            <Reveal className="package-list" as="ul" gap={0.1}>
               {packages.map((pkg) => (
                 <RevealItem as="li" key={pkg.name}>
                   <div>
@@ -315,28 +391,28 @@ export default function Home() {
 
         <section id="about" className="about-grid portfolio-section" aria-labelledby="about-title">
           <Reveal className="section-heading">
-            <h2 id="about-title">
+            <RevealItem as="h2" id="about-title" heading>
               A bit about me.
-            </h2>
+            </RevealItem>
           </Reveal>
-          <Reveal className="about-content" gap={0.07}>
+          <Reveal className="about-content" gap={0.12}>
             <RevealItem as="p" className="about-lede">
               I am a full-stack developer based in Nigeria. Most of my automation work is in
               Make.com and n8n, including AI voice calling and chatbots. I also build complete
               systems for schools and libraries, and my own products on the side.
             </RevealItem>
-            <RevealItem className="about-columns">
-              <div>
-                <p className="small-label">Currently</p>
+            <motion.div className="about-columns" variants={stagger(0.1)}>
+              <motion.div variants={item}>
+                <p className="small-label">Experience</p>
                 <p>
                   IT Intern
                   <br />
                   NNPC E&amp;P Limited
                   <br />
-                  <span>July 2026 to present</span>
+                  <span>July to September 2026</span>
                 </p>
-              </div>
-              <div>
+              </motion.div>
+              <motion.div variants={item}>
                 <p className="small-label">Studying</p>
                 <p>
                   Computer Science
@@ -345,30 +421,32 @@ export default function Home() {
                   <br />
                   <span>CGPA 4.44 / 5.0</span>
                 </p>
-              </div>
-              <div>
+              </motion.div>
+              <motion.div variants={item}>
                 <p className="small-label">Certificate</p>
                 <p>
                   Full-stack developer
                   <br />
                   NIIT Benin
                 </p>
-              </div>
-              <div>
+              </motion.div>
+              <motion.div variants={item}>
                 <p className="small-label">Availability</p>
                 <p>
                   6+ hours a day
                   <br />
                   <span>Async with US clients</span>
                 </p>
-              </div>
-            </RevealItem>
+              </motion.div>
+            </motion.div>
           </Reveal>
         </section>
 
         <section id="contact" className="contact-section" aria-labelledby="contact-title">
-          <Reveal gap={0.06}>
-            <h2 id="contact-title">Tell me what you want to build.</h2>
+          <Reveal gap={0.12}>
+            <h2 id="contact-title">
+              <MaskedLine>Tell me what you want to build.</MaskedLine>
+            </h2>
             <RevealItem
               as="a"
               className="contact-email"
