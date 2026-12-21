@@ -67,14 +67,23 @@ const projects: Project[] = [
     linkLabel: "View on GitHub",
   },
   {
-    title: "Clippy and Campusly",
-    type: "In progress",
+    title: "Clippy",
+    type: "Own product, in progress",
     description:
-      "Clippy is AI software for YouTube automation. You link your YouTube account when you sign up. It learns what you want to post, suggests topics, then helps with the script, captions, voiceover and animation. When a video is ready, a preview goes to your email for approval before anything is posted to your channel. Campusly is a marketplace for Nigerian university campuses, with vendors and event tickets. Both are still being built.",
-    stack: ["AI automation", "YouTube", "Campus marketplace"],
+      "AI software for YouTube automation. You link your YouTube account when you sign up. It learns what you want to post, suggests topics, then helps with the script, captions, voiceover and animation. When a video is ready, a preview goes to your email for approval before anything is posted to your channel.",
+    stack: ["AI automation", "YouTube"],
     image: "/projects/yt-pipeline.png",
     href: "https://github.com/Dev-Shalom",
     linkLabel: "View on GitHub",
+  },
+  {
+    title: "Campusly",
+    type: "Own product, in progress",
+    description:
+      "A marketplace for Nigerian university campuses, with vendors, events and ticket buying. I am building it for my own school first, designed so other schools can be added.",
+    stack: ["Campus marketplace", "Vendors", "Events"],
+    href: "https://campusly-sable.vercel.app/",
+    linkLabel: "Visit Campusly",
   },
 ];
 
@@ -315,7 +324,7 @@ export default function Home() {
             <motion.li variants={item}>
               Benin Life, over <CountUp value={10000} /> signups
             </motion.li>
-            <motion.li variants={item}>IT Intern, NNPC E&amp;P Limited</motion.li>
+            <motion.li variants={item}>IT Intern, NNPC E&amp;P Limited, July to September 2026</motion.li>
           </motion.ul>
           </motion.div>
         </motion.section>
@@ -394,13 +403,13 @@ export default function Home() {
             </RevealItem>
             <motion.div className="about-columns" variants={stagger(0.1)}>
               <motion.div variants={item}>
-                <p className="small-label">Currently</p>
+                <p className="small-label">Experience</p>
                 <p>
                   IT Intern
                   <br />
                   NNPC E&amp;P Limited
                   <br />
-                  <span>July 2026 to present</span>
+                  <span>July to September 2026</span>
                 </p>
               </motion.div>
               <motion.div variants={item}>
