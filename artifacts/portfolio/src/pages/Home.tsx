@@ -97,9 +97,14 @@ const services = [
 
 const packages = [
   {
-    name: "Automation starter",
-    price: "$300",
-    note: "One pilot workflow with one clear outcome. Up to 2 tools connected. Delivery in 2-3 days, 1 round of revisions.",
+    name: "Simple workflow",
+    price: "From $300",
+    note: "One Make or n8n workflow with one clear outcome. Up to 2 tools connected. Delivery in 2-3 days, 1 round of revisions.",
+  },
+  {
+    name: "AI voice calling pilot",
+    price: "$500",
+    note: "Contacts from your CRM or Google Sheets, called through Bland AI, outcomes logged back. One call flow, tested with sample leads. Delivery in 2-3 days, 1 round of revisions.",
   },
   {
     name: "Automation standard",
@@ -301,8 +306,8 @@ export default function Home() {
             <Reveal gap={0.05}>
               <RevealItem as="p" className="package-note">
                 These are starting prices. The final price depends on how complex the work is. We
-                can start with the $300 pilot, you see it working, then we expand from there if it
-                makes sense.
+                can start small, with a simple workflow from $300 or a voice calling pilot for $500.
+                You see it working, then we expand from there if it makes sense.
               </RevealItem>
             </Reveal>
           </div>
