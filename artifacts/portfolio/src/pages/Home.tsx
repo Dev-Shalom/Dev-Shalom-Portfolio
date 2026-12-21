@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import {
   EASE,
   MaskedLine,
@@ -11,7 +11,6 @@ import {
 } from "@/components/portfolio/motion";
 
 type Project = {
-  number: string;
   title: string;
   type: string;
   description: string;
@@ -23,7 +22,6 @@ type Project = {
 
 const projects: Project[] = [
   {
-    number: "01",
     title: "School management system",
     type: "Paid client project",
     description:
@@ -31,15 +29,13 @@ const projects: Project[] = [
     stack: ["Results", "Attendance", "Fees", "Parents portal"],
   },
   {
-    number: "02",
     title: "AI voice calling and lead follow-up",
     type: "Client work, United States",
     description:
-      "Make.com workflows that pull contacts from CiviCRM and Google Sheets and send them to Bland AI for automated calls. The outcome of each call is logged back, so leads get called quickly instead of sitting there until someone remembers. I also built a workflow that posts to LinkedIn every day by itself.",
+      "Make.com workflows that pull contacts from CiviCRM and Google Sheets and send them to Bland AI for automated calls. The outcome of each call is logged back, so leads get called quickly instead of sitting there until someone remembers. I also built a workflow that posts to LinkedIn every day by itself. Other workflows I have built cover content strategy automation, weekly trending topic research, a job-match pipeline, and sponsor outreach with follow-up.",
     stack: ["Make.com", "Bland AI", "CiviCRM", "Google Sheets"],
   },
   {
-    number: "03",
     title: "Benin Life",
     type: "Own product, paused",
     description:
@@ -49,7 +45,6 @@ const projects: Project[] = [
     linkLabel: "Visit Benin Life",
   },
   {
-    number: "04",
     title: "Library management system",
     type: "Shipped product",
     description:
@@ -60,7 +55,6 @@ const projects: Project[] = [
     linkLabel: "View on GitHub",
   },
   {
-    number: "05",
     title: "Edo Secure AI",
     type: "In progress",
     description:
@@ -71,11 +65,10 @@ const projects: Project[] = [
     linkLabel: "View on GitHub",
   },
   {
-    number: "06",
     title: "Clippy and Campusly",
     type: "In progress",
     description:
-      "Clippy is AI software for YouTube automation. It learns what you want to post, suggests topics, then helps with the script, captions, voiceover and animation. Campusly is a marketplace for Nigerian university campuses, with vendors and event tickets. Both are still being built.",
+      "Clippy is AI software for YouTube automation. You link your YouTube account when you sign up. It learns what you want to post, suggests topics, then helps with the script, captions, voiceover and animation. When a video is ready, a preview goes to your email for approval before anything is posted to your channel. Campusly is a marketplace for Nigerian university campuses, with vendors and event tickets. Both are still being built.",
     stack: ["AI automation", "YouTube", "Campus marketplace"],
     image: "/projects/yt-pipeline.png",
     href: "https://github.com/Dev-Shalom",
@@ -90,7 +83,7 @@ const services = [
   },
   {
     title: "Make and n8n workflow builds",
-    note: "Automations that connect the tools you already use. CRM syncing, social media auto-posting, notifications, reporting, and AI chatbots. One workflow, one clear job.",
+    note: "Automations that connect the tools you already use. CRM syncing, social media auto-posting, content strategy and trending topic research, job-match pipelines, sponsor outreach and follow-up, notifications, and AI chatbots. One workflow, one clear job.",
   },
   {
     title: "School management systems",
@@ -133,24 +126,6 @@ const navLinks: Array<[string, string]> = [
   ["Contact", "#contact"],
 ];
 
-/** Arrow that nudges out when its parent link is hovered or focused. */
-function LinkArrow({ size = 17 }: { size?: number }) {
-  return (
-    <motion.span
-      className="link-arrow"
-      variants={{
-        hidden: { x: 0, y: 0 },
-        visible: { x: 0, y: 0 },
-        rest: { x: 0, y: 0 },
-        hover: { x: 2, y: -2 },
-      }}
-      transition={{ duration: 0.18, ease: EASE }}
-    >
-      <ArrowUpRight size={size} aria-hidden="true" />
-    </motion.span>
-  );
-}
-
 export default function Home() {
   const { item, reduced } = useEntryVariants();
 
@@ -182,10 +157,8 @@ export default function Home() {
           target="_blank"
           rel="noreferrer"
           variants={item}
-          whileHover="hover"
-          whileFocus="hover"
         >
-          GitHub <LinkArrow size={15} />
+         GitHub
         </motion.a>
       </motion.header>
 
@@ -197,8 +170,8 @@ export default function Home() {
           initial="hidden"
           animate="visible"
         >
-          <motion.p className="eyebrow" variants={item}>
-            Shalom Uwagboe, Nigeria (Africa/Lagos)
+          <motion.p className="hero-name" variants={item}>
+            Shalom Uwagboe, Nigeria
           </motion.p>
           <h1 id="hero-title">
             <MaskedLine delay={0.08}>
@@ -214,34 +187,33 @@ export default function Home() {
           >
             <motion.p className="hero-summary" variants={item}>
               I build AI automation for businesses outside Nigeria, and school management systems
-              for schools here in Nigeria. I am available 6+ hours a day. My timezone overlaps
-              with the UK and Europe, and I work async with clients in the US.
+              for schools here. Available 6+ hours a day, async with US clients.
             </motion.p>
-            <motion.a
-              className="text-link"
-              href="mailto:code.devshalom@gmail.com"
-              variants={item}
-              whileHover="hover"
-              whileFocus="hover"
-            >
-              Start a project <LinkArrow />
-            </motion.a>
+            <motion.div className="hero-actions" variants={item}>
+              <a className="cta-button" href="mailto:code.devshalom@gmail.com">
+                Start a project
+              </a>
+              <a className="text-link" href="#work">
+                See the work
+              </a>
+            </motion.div>
           </motion.div>
+          <motion.ul className="hero-facts" variants={item}>
+            <li>14-module school system, paid client project</li>
+            <li>Benin Life, over 10,000 signups</li>
+            <li>IT Intern, NNPC E&amp;P Limited</li>
+          </motion.ul>
         </motion.section>
 
         <section id="services" className="capabilities-section portfolio-section" aria-labelledby="services-title">
           <Reveal className="section-heading">
-            <RevealItem as="p" className="eyebrow">
-              Services
-            </RevealItem>
             <h2 id="services-title">
-              <MaskedLine delay={0.05}>What I can build for you.</MaskedLine>
+              What I can build for you.
             </h2>
           </Reveal>
           <Reveal className="service-list" as="ul" gap={0.05}>
-            {services.map((service, index) => (
+            {services.map((service) => (
               <RevealItem as="li" key={service.title}>
-                <span className="service-number">0{index + 1}</span>
                 <div>
                   <h3>{service.title}</h3>
                   <p>{service.note}</p>
@@ -253,11 +225,8 @@ export default function Home() {
 
         <section id="work" className="portfolio-section" aria-labelledby="work-title">
           <Reveal className="section-heading">
-            <RevealItem as="p" className="eyebrow">
-              Selected work
-            </RevealItem>
             <h2 id="work-title">
-              <MaskedLine delay={0.05}>Work people use.</MaskedLine>
+              Work people use.
             </h2>
           </Reveal>
 
@@ -286,21 +255,14 @@ export default function Home() {
                   </motion.div>
                 ) : null}
                 <div className="project-copy">
-                  <motion.div className="project-meta" variants={item}>
-                    <span>{project.number}</span>
-                    <span>{project.type}</span>
-                  </motion.div>
+                  <motion.p className="project-meta" variants={item}>
+                    {project.type}
+                  </motion.p>
                   <motion.h3 variants={item}>{project.title}</motion.h3>
                   <motion.p variants={item}>{project.description}</motion.p>
-                  <motion.div
-                    className="tag-list"
-                    aria-label={`${project.title} details`}
-                    variants={item}
-                  >
-                    {project.stack.map((tech) => (
-                      <span key={tech}>{tech}</span>
-                    ))}
-                  </motion.div>
+                  <motion.p className="tag-line" variants={item}>
+                    {project.stack.join(", ")}
+                  </motion.p>
                   {project.href ? (
                     <motion.a
                       className="text-link"
@@ -308,10 +270,8 @@ export default function Home() {
                       target="_blank"
                       rel="noreferrer"
                       variants={item}
-                      whileHover="hover"
-                      whileFocus="hover"
                     >
-                      {project.linkLabel} <LinkArrow />
+                      {project.linkLabel}
                     </motion.a>
                   ) : null}
                 </div>
@@ -322,11 +282,8 @@ export default function Home() {
 
         <section id="packages" className="capabilities-section portfolio-section" aria-labelledby="packages-title">
           <Reveal className="section-heading">
-            <RevealItem as="p" className="eyebrow">
-              Packages
-            </RevealItem>
             <h2 id="packages-title">
-              <MaskedLine delay={0.05}>Starting prices, plain and clear.</MaskedLine>
+              Starting prices, plain and clear.
             </h2>
           </Reveal>
           <div>
@@ -353,11 +310,8 @@ export default function Home() {
 
         <section id="about" className="about-grid portfolio-section" aria-labelledby="about-title">
           <Reveal className="section-heading">
-            <RevealItem as="p" className="eyebrow">
-              About
-            </RevealItem>
             <h2 id="about-title">
-              <MaskedLine delay={0.05}>A bit about me.</MaskedLine>
+              A bit about me.
             </h2>
           </Reveal>
           <Reveal className="about-content" gap={0.07}>
@@ -409,23 +363,13 @@ export default function Home() {
 
         <section id="contact" className="contact-section" aria-labelledby="contact-title">
           <Reveal gap={0.06}>
-            <RevealItem as="p" className="eyebrow">
-              Contact
-            </RevealItem>
-            <h2 id="contact-title">
-              <MaskedLine delay={0.05}>Tell me what you</MaskedLine>
-              <MaskedLine delay={0.11}>
-                <em>want to build.</em>
-              </MaskedLine>
-            </h2>
+            <h2 id="contact-title">Tell me what you want to build.</h2>
             <RevealItem
               as="a"
               className="contact-email"
               href="mailto:code.devshalom@gmail.com"
-              whileHover="hover"
-              whileFocus="hover"
             >
-              code.devshalom@gmail.com <LinkArrow size={22} />
+              code.devshalom@gmail.com
             </RevealItem>
             <RevealItem className="contact-details">
               <span>

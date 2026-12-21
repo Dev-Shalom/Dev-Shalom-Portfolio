@@ -2,8 +2,6 @@ import { type ElementType, type ReactNode } from "react";
 import {
   motion,
   useReducedMotion,
-  useScroll,
-  useSpring,
   type Variants,
 } from "framer-motion";
 
@@ -18,7 +16,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const VIEWPORT = { once: true, amount: 0.2 } as const;
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 0, y: 14 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } },
 };
 
@@ -117,17 +115,6 @@ export function MaskedLine({ children, delay = 0 }: { children: ReactNode; delay
       </motion.span>
     </span>
   );
-}
-
-/** Hairline reading-progress indicator pinned under the header. */
-export function ScrollProgress() {
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
-
-  if (reduced) return null;
-
-  return <motion.div className="portfolio-progress" style={{ scaleX }} aria-hidden="true" />;
 }
 
 export { EASE, VIEWPORT, motion };
