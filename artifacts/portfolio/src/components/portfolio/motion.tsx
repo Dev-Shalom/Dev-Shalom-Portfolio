@@ -18,13 +18,13 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const VIEWPORT = { once: true, amount: 0.2 } as const;
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } },
 };
 
 export const fadeUpStatic: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.4 } },
+  visible: { opacity: 1, transition: { duration: 0.25 } },
 };
 
 export function stagger(gap = 0.08, delay = 0): Variants {
@@ -50,7 +50,7 @@ type RevealProps = {
 };
 
 /**
- * Staggered scroll reveal. Children opt in by carrying the `item` variants —
+ * Staggered scroll reveal. Children opt in by carrying the `item` variants,
  * use <RevealItem> for that, or spread `fadeUp` onto your own motion element.
  */
 export function Reveal({ children, className, delay = 0, gap = 0.08, as = "div" }: RevealProps) {
@@ -97,11 +97,11 @@ export function MaskedLine({ children, delay = 0 }: { children: ReactNode; delay
   const variants: Variants = reduced
     ? {
         hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { duration: 0.4, delay } },
+        visible: { opacity: 1, transition: { duration: 0.25, delay } },
       }
     : {
         hidden: { y: "108%" },
-        visible: { y: 0, transition: { duration: 0.95, ease: EASE, delay } },
+        visible: { y: 0, transition: { duration: 0.6, ease: EASE, delay } },
       };
 
   return (
