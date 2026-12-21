@@ -68,6 +68,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Anchor jumps land below the sticky nav instead of under it. */
+    scroll-padding-top: 96px;
   }
 }
 
@@ -90,18 +92,31 @@
   outline-offset: 5px;
 }
 
-.portfolio-nav,
 .portfolio-page {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
 }
 
+/* Sticky translucent nav: content scrolls under blurred material,
+   the Apple chrome treatment. Solid fallback first for old browsers. */
 .portfolio-nav {
   align-items: center;
+  background: rgba(17, 18, 16, 0.88);
   border-bottom: 1px solid var(--portfolio-line);
   display: flex;
   justify-content: space-between;
-  min-height: 82px;
+  min-height: 72px;
+  padding-inline: max(24px, calc((100% - 1180px) / 2));
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .portfolio-nav {
+    background: rgba(17, 18, 16, 0.62);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
 }
 
 .portfolio-mark {
@@ -122,11 +137,28 @@
 .text-link { align-items: center; display: flex; }
 
 .portfolio-nav nav { gap: 28px; }
-.portfolio-nav a { color: var(--portfolio-muted); font-size: 0.8rem; transition: color 160ms ease; }
+.portfolio-nav a { color: var(--portfolio-muted); font-size: 0.8rem; padding: 6px 0; position: relative; transition: color 200ms ease; }
+.portfolio-nav a::after {
+  background: var(--portfolio-accent);
+  bottom: 0;
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--ease-out);
+}
 .portfolio-nav a:hover { color: var(--portfolio-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-nav nav a:hover::after, .portfolio-nav-link:hover::after { transform: scaleX(1); }
+}
 .portfolio-nav-link { gap: 5px; }
 
 .portfolio-hero { padding: clamp(72px, 10vw, 128px) 0 96px; }
+.hero-inner { transform-origin: center 30%; will-change: transform, opacity; }
+.count-up { font-variant-numeric: tabular-nums; }
 .hero-name { color: var(--portfolio-muted); font-size: 0.95rem; }
 .portfolio-hero h1,
 .contact-section h2,
@@ -138,8 +170,22 @@
 .cta-button { background: var(--portfolio-accent); border-radius: 8px; color: #111210; font-size: 0.92rem; font-weight: 600; padding: 14px 24px; transition: background-color 160ms ease, transform 160ms var(--ease-out); white-space: nowrap; }
 .cta-button:active { transform: scale(0.97); }
 .hero-facts { border-top: 1px solid var(--portfolio-line); color: var(--portfolio-muted); display: flex; flex-wrap: wrap; font-size: 0.88rem; gap: 14px 44px; list-style: none; margin: 64px 0 0; padding: 22px 0 0; }
-.text-link { color: var(--portfolio-ink); font-size: 0.88rem; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(241, 237, 229, 0.35); text-underline-offset: 6px; transition: color 160ms ease, text-decoration-color 160ms ease; white-space: nowrap; }
-.text-link:hover { color: var(--portfolio-accent); text-decoration-color: var(--portfolio-accent); }
+.text-link {
+  background-image: linear-gradient(var(--portfolio-accent), var(--portfolio-accent));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  color: var(--portfolio-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding-bottom: 5px;
+  text-decoration: underline;
+  text-decoration-color: rgba(241, 237, 229, 0.35);
+  text-underline-offset: 6px;
+  transition: color 200ms ease, background-size 380ms var(--ease-out);
+  white-space: nowrap;
+}
+.text-link:hover { background-size: 100% 1px; color: var(--portfolio-accent); }
 .text-link:active, .contact-email:active, .portfolio-nav a:active { opacity: 0.72; }
 
 .portfolio-section { border-top: 1px solid var(--portfolio-line); padding: 110px 0; }
@@ -148,10 +194,19 @@
 .project-list { border-top: 1px solid var(--portfolio-line); }
 .project-row { border-bottom: 1px solid var(--portfolio-line); display: grid; gap: clamp(30px, 6vw, 90px); grid-template-columns: minmax(300px, 1.1fr) minmax(280px, 0.9fr); padding: 34px 0; }
 .project-image-wrap { aspect-ratio: 16 / 10; background: #1b1d1a; overflow: hidden; }
-.project-image { display: block; height: 100%; object-fit: cover; transition: transform 240ms var(--ease-out); width: 100%; }
+.project-image { display: block; height: 100%; object-fit: cover; width: 100%; will-change: transform; }
 @media (hover: hover) and (pointer: fine) {
-  .project-row:hover .project-image { transform: scale(1.02); }
   .cta-button:hover { background: #e4ba7d; }
+  /* Rows answer the pointer with a quiet shift and warm ground. */
+  .service-list li, .package-list li { transition: background-color 300ms ease; }
+  .service-list li > div, .package-list li > div, .package-list li .package-price {
+    transition: transform 380ms var(--ease-out);
+  }
+  .service-list li:hover, .package-list li:hover { background: rgba(241, 237, 229, 0.025); }
+  .service-list li:hover > div, .package-list li:hover > div { transform: translateX(8px); }
+  .package-list li:hover .package-price { transform: translateX(-4px); }
+  .project-copy h3 { transition: color 300ms ease; }
+  .project-row:hover .project-copy h3 { color: var(--portfolio-accent); }
 }
 .project-copy { align-items: flex-start; display: flex; flex-direction: column; padding: 8px 0; }
 .project-meta { color: var(--portfolio-muted); font-size: 0.85rem; }
@@ -173,13 +228,30 @@
 
 .contact-section { border-top: 1px solid var(--portfolio-line); padding: 150px 0 110px; }
 .contact-section h2 { font-size: clamp(2.9rem, 6.2vw, 6.4rem); line-height: 0.98; margin: 24px 0 60px; }
-.contact-email { color: var(--portfolio-ink); font-family: var(--font-heading); font-size: clamp(1.1rem, 2vw, 1.5rem); gap: 10px; text-decoration: underline; text-decoration-color: var(--portfolio-accent); text-underline-offset: 8px; width: fit-content; }
+.contact-email {
+  background-image: linear-gradient(var(--portfolio-accent), var(--portfolio-accent));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  color: var(--portfolio-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  gap: 10px;
+  padding-bottom: 6px;
+  text-decoration: none;
+  transition: color 200ms ease, background-size 420ms var(--ease-out);
+  width: fit-content;
+}
+.contact-email:hover { background-size: 0% 1px; color: var(--portfolio-accent); }
 .contact-details { color: var(--portfolio-muted); flex-wrap: wrap; font-size: 0.8rem; gap: 26px; margin-top: 44px; }
 .contact-details span { align-items: center; display: flex; gap: 7px; }
+.contact-details a { transition: color 200ms ease; }
 .contact-details a:hover { color: var(--portfolio-ink); }
 .portfolio-footer { border-top: 1px solid var(--portfolio-line); color: var(--portfolio-muted); font-size: 0.72rem; justify-content: space-between; padding: 24px 0 34px; }
 .portfolio-footer div { display: flex; gap: 17px; }
+.portfolio-footer a { transition: color 200ms ease, transform 200ms var(--ease-out); }
 .portfolio-footer a:hover { color: var(--portfolio-accent); }
+.portfolio-footer a:active { transform: scale(0.92); }
 
 
 /* Services and packages: quiet hairline rows, tabular prices. */
@@ -196,7 +268,8 @@
 
 
 @media (max-width: 700px) {
-  .portfolio-nav, .portfolio-page { width: min(100% - 36px, 1180px); }
+  .portfolio-page { width: min(100% - 36px, 1180px); }
+  .portfolio-nav { padding-inline: 18px; }
   .portfolio-nav { min-height: 68px; }
   /* Keep in-page navigation on small screens; GitHub stays reachable in the footer. */
   .portfolio-nav nav { gap: 16px; }
@@ -226,6 +299,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-image, .cta-button { transition: none; }
+  .project-image, .cta-button, .text-link, .contact-email,
+  .portfolio-nav a, .portfolio-nav a::after, .portfolio-footer a,
+  .service-list li, .package-list li,
+  .service-list li > div, .package-list li > div, .package-list li .package-price {
+    transition: none;
+  }
+  .hero-inner { will-change: auto; }
   html { scroll-behavior: auto; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .portfolio-nav { background: #111210; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
