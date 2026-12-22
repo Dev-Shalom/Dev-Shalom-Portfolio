@@ -67,10 +67,10 @@ const projects: Project[] = [
     linkLabel: "View on GitHub",
   },
   {
-    title: "Clippy",
+    title: "Clipply",
     type: "Own product, in progress",
     description:
-      "AI software for YouTube automation. You link your YouTube account when you sign up. It learns what you want to post, suggests topics, then helps with the script, captions, voiceover and animation. When a video is ready, a preview goes to your email for approval before anything is posted to your channel.",
+      "AI software for YouTube automation. You link your YouTube account when you sign up. It learns what you want to post, suggests topics, then helps with the script, captions, voiceover and animation. When a video is ready, a preview goes to your email for approval before anything is posted to your channel. Not public yet, the landing page is done and I am still building it.",
     stack: ["AI automation", "YouTube"],
     image: "/projects/yt-pipeline.png",
     href: "https://github.com/Dev-Shalom",
@@ -80,7 +80,7 @@ const projects: Project[] = [
     title: "Campusly",
     type: "Own product, in progress",
     description:
-      "A marketplace for Nigerian university campuses, with vendors, events and ticket buying. I am building it for my own school first, designed so other schools can be added.",
+      "A marketplace for Nigerian university campuses, starting with my own school. The food vendors section is done and I am testing it now, with events and ticket buying on the roadmap.",
     stack: ["Campus marketplace", "Vendors", "Events"],
     href: "https://campusly-sable.vercel.app/",
     linkLabel: "Visit Campusly",
