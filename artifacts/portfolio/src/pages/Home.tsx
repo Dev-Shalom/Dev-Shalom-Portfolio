@@ -87,6 +87,59 @@ const projects: Project[] = [
   },
 ];
 
+const animationWork = [
+  {
+    title: "Brand promo films",
+    type: "Motion graphics for businesses",
+    description:
+      "Short animated promo films for real businesses, built frame by frame in code. Lemon Hairs, a hair brand film with a selector that scrolls, settles and bounces like a physical object. Vento Kitchen, two food films where every sound matches the movement on screen. Laidbyloe, a wig restyling promo. Each film gets its own colours, type and sound, never a template.",
+    stack: ["Remotion", "GSAP", "Sound design", "Brand films"],
+  },
+  {
+    title: "Sources Say Yes",
+    type: "Animated story channel, 2.5D",
+    description:
+      "True stories told as vertical animated shorts. A hand-drawn character acts out every line of the narration inside a rich 3D world, with a flying camera, one-word captions and real sound effects on every event. Researched, source-attributed, and published on a daily schedule.",
+    stack: ["2.5D animation", "Remotion", "Character acting", "YouTube Shorts"],
+  },
+  {
+    title: "Oddmere",
+    type: "Animated story channel, 3D",
+    description:
+      "A small animated town where every street lives under one impossible rule, and somebody always breaks it. Blocky 3D characters, a travelling camera, character voices in dialogue and a narrator who goes quiet while they speak. I write, stage, animate and sound-design every episode.",
+    stack: ["3D animation", "Blender", "Character voices", "Storytelling"],
+    href: "https://www.youtube.com/@OddmereTown",
+    linkLabel: "Watch Oddmere",
+  },
+  {
+    title: "Three Seconds Left",
+    type: "Animated story channel, hybrid",
+    description:
+      "Decision moments from history. A hand-rigged character silently acts out the story while a captain narrator tells it, with documents, maps and timelines animating in behind him as the evidence. Squash, stretch and expression carry the emotion, the mouth never mouths the narration.",
+    stack: ["Character rigging", "Motion graphics", "Remotion", "YouTube Shorts"],
+    href: "https://www.youtube.com/@ThreeSecondsLeftHistory",
+    linkLabel: "Watch Three Seconds Left",
+  },
+  {
+    title: "Once Told Tales",
+    type: "Animated story channel, history",
+    description:
+      "Benin and history tales told as animated shorts, with era dress, country-matched narration and a truth tag early in every story so legend is never passed off as fact.",
+    stack: ["History shorts", "Narration", "TikTok"],
+  },
+];
+
+const animationSkills = [
+  "Remotion",
+  "Blender",
+  "GSAP",
+  "Character rigging and acting",
+  "Motion graphics",
+  "Sound design with real recordings",
+  "Captions synced to voice",
+  "Vertical short-form storytelling",
+];
+
 const services = [
   {
     title: "AI voice calling and lead follow-up",
@@ -212,6 +265,7 @@ function ProjectRow({ project }: { project: Project }) {
 const navLinks: Array<[string, string]> = [
   ["Services", "#services"],
   ["Work", "#work"],
+  ["Animation", "#animation"],
   ["Packages", "#packages"],
   ["About", "#about"],
   ["Contact", "#contact"],
@@ -288,8 +342,8 @@ export default function Home() {
           </motion.p>
           <h1 id="hero-title">
             <MaskedLine delay={0.08}>
-              Full-stack developer and AI automation specialist who builds systems businesses
-              actually run on.
+              Full-stack developer, AI automation specialist and motion designer who builds systems
+              businesses actually run on.
             </MaskedLine>
           </h1>
           <motion.div
@@ -359,6 +413,39 @@ export default function Home() {
               <ProjectRow key={project.title} project={project} />
             ))}
           </div>
+        </section>
+
+
+        <section id="animation" className="portfolio-section" aria-labelledby="animation-title">
+          <Reveal className="section-heading">
+            <RevealItem as="h2" id="animation-title" heading>
+              I animate, too.
+            </RevealItem>
+          </Reveal>
+          <Reveal gap={0.08}>
+            <RevealItem as="p" className="about-lede">
+              Motion design is the third leg of my work. I make animated promo films for
+              businesses and run animated story channels of my own, writing, staging,
+              animating and sound-designing every episode. The hook lands in the first
+              second, every action you hear is an action you see, and nothing moves
+              without a reason.
+            </RevealItem>
+          </Reveal>
+
+          <div className="project-list">
+            {animationWork.map((project) => (
+              <ProjectRow key={project.title} project={project} />
+            ))}
+          </div>
+
+          <Reveal className="service-list" as="ul" gap={0.06}>
+            <RevealItem as="li">
+              <div>
+                <h3>Tools of the trade</h3>
+                <p>{animationSkills.join(", ")}.</p>
+              </div>
+            </RevealItem>
+          </Reveal>
         </section>
 
         <section id="packages" className="capabilities-section portfolio-section" aria-labelledby="packages-title">
